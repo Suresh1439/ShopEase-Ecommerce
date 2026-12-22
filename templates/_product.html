@@ -1,0 +1,13 @@
+<article class="product-card">
+  <a class="product-image" href="{{ url_for('products.detail',slug=item.slug) }}">
+    {% if item.discount %}<span class="badge">Save {{ item.discount }}%</span>{% endif %}
+    {% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.image_alt or item.name }}" loading="lazy" onerror="this.src='{{ url_for('static',filename='images/product-placeholder.svg') }}'">{% else %}<img src="{{ url_for('static',filename='images/product-placeholder.svg') }}" alt="Product image unavailable">{% endif %}
+  </a>
+  <div class="product-meta"><span class="eyebrow">{{ item.category.name }}</span>
+    <a class="product-name" href="{{ url_for('products.detail',slug=item.slug) }}">{{ item.name }}</a>
+    <div class="demo-rating" aria-label="Sample rating 4.8 out of 5"><span>★★★★★</span> 4.8 <small>demo rating</small></div>
+    <div class="price"><strong>₹{{ '{:,}'.format(item.sale_price) }}</strong>{% if item.discount %}<del>₹{{ '{:,}'.format(item.price) }}</del>{% endif %}</div>
+    <div class="stock-note">{{ 'In stock' if item.stock else 'Out of stock' }}</div>
+    <div class="product-actions"><form method="post" action="{{ url_for('cart.add',product_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button small" {% if not item.stock %}disabled{% endif %}>Add to cart</button></form><form method="post" action="{{ url_for('cart.toggle_wishlist',product_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="heart" aria-label="Save {{ item.name }} to wishlist">♡</button></form><a class="text-link card-details" href="{{ url_for('products.detail',slug=item.slug) }}">Details</a></div>
+  </div>
+</article>
